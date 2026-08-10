@@ -1,0 +1,10 @@
+asgiref==3.11.1
+certifi==2026.7.22
+charset-normalizer==3.4.9
+Django==4.2.30
+idna==3.18
+python-dotenv==1.2.1
+requests==2.32.5
+tenacity==9.1.2
+typing_extensions==4.16.0
+urllib3==2.6.3

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+.idea/
+.vscode/
+.dockerignore
+staticfiles

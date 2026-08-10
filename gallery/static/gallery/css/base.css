@@ -1,0 +1,111 @@
+{
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+padding: 24px;
+
+font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+background: #f5f7fb;
+color: #111827;
+
+
+}
+
+h1,
+h2,
+h3,
+p {
+margin-top: 0;
+}
+
+a {
+color: inherit;
+}
+
+ul {
+padding-left: 20px;
+}
+
+/* Site header */
+
+.site-header {
+max-width: 1200px;
+
+margin: 0 auto 32px;
+
+
+}
+
+.site-header h1 {
+margin: 0;
+
+font-size: 32px;
+line-height: 1.2;
+
+
+}
+
+/* Messages */
+
+.messages {
+max-width: 1200px;
+
+margin: 0 auto 24px;
+padding: 0;
+
+list-style: none;
+
+
+}
+
+.message {
+padding: 12px 16px;
+
+margin-bottom: 10px;
+
+border-radius: 8px;
+
+background: #eff6ff;
+border: 1px solid #bfdbfe;
+
+color: #1e40af;
+
+font-size: 14px;
+
+
+}
+
+/* Shared loading state */
+
+.loading {
+display: none;
+
+margin: 20px 0;
+
+color: #6b7280;
+
+text-align: center;
+
+
+}
+
+/* Responsive base */
+
+@media (max-width: 600px) {
+
+body {
+    padding: 16px;
+}
+
+.site-header h1 {
+    font-size: 26px;
+}
+
+
+}

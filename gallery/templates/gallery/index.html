@@ -1,0 +1,232 @@
+{% extends "gallery/base.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'gallery/css/gallery.css' %}" >
+<script src="{% static 'gallery/js/gallery.js' %}"></script>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="gallery-controls">
+
+    <form class="filters" method="get"
+          action="{% url 'gallery' %}"
+          id="gallery-form">
+
+        <div class="control-group">
+
+            <label for="count">
+                Images per page
+            </label>
+
+            <input
+                type="number"
+                id="count"
+                name="count"
+                value="{{ count }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="control-group">
+
+            <label for="size">
+                Image size
+            </label>
+
+            <select id="size"
+                    name="size">
+                    {% for size in image_sizes %}
+                        <option
+                            value="{{ size }}"
+                            {% if options.size == size %}selected{% endif %} >
+                            {{ size|title }}
+                        </option>
+                    {% endfor %}
+            </select>
+
+        </div>
+
+
+        <div class="control-group">
+
+            <label for="blur">
+                Blur
+            </label>
+
+            <select id="blur"
+                    name="blur">
+
+                <option value=""
+                    {% if options.blur is None %}selected{% endif %}>
+                    None
+                </option>
+
+                {% for value in blur_values %}
+                    <option
+                        value="{{ value }}"
+                        {% if options.blur == value %}selected{% endif %}>
+                        {{ value }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="checkbox-group">
+
+            <label for="grayscale">
+                Grayscale
+            </label>
+            <input type="checkbox"
+                   id="grayscale"
+                   name="grayscale"
+                   value="true"
+                   {% if options.grayscale %}checked{% endif %}>
+
+        </div>
+
+
+        <button type="submit"
+                class="button">
+            Apply
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if images %}
+
+    <div class="gallery">
+
+        {% for image in images %}
+
+            <div class="image-card">
+
+                {% if image.failed %}
+
+                    <div class="image-unavailable">
+                        Image unavailable
+                    </div>
+
+                {% else %}
+
+                    <a href="{{ image.detail_url }}" class="image-link">
+                        <div class="image-loading">
+                            <div class="loading-spinner"></div>
+                        </div>
+
+                        <div class="image-error">
+                            Unable to load image
+                        </div>
+
+                        <img
+                            src="{{ image.url }}"
+                            alt="Image {{ image.image_key }}"
+                            loading="lazy"
+                        >
+                    </a>
+
+
+
+                {% endif %}
+
+                <p class="image-number">
+                    Image #{{ image.image_key }}
+                </p>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="empty-gallery">
+
+        No images are available for this page.
+
+    </div>
+
+{% endif %}
+
+
+<nav class="pagination" aria-label="Gallery pagination">
+{% if previous_url %}
+
+    <a
+        href="{{ previous_url }}"
+        class="pagination-button pagination-previous"
+        aria-label="Go to previous page"
+    >
+        <span class="pagination-arrow">
+            &larr;
+        </span>
+
+        <span>
+            Previous
+        </span>
+    </a>
+
+{% else %}
+
+    <span
+        class="pagination-button pagination-button-disabled"
+        aria-disabled="true"
+    >
+        <span class="pagination-arrow">
+            &larr;
+        </span>
+
+        <span>
+            Previous
+        </span>
+    </span>
+
+{% endif %}
+
+
+<div class="pagination-current">
+    <span class="pagination-number">
+        Page {{ page }}
+    </span>
+</div>
+
+
+{% if next_url %}
+
+    <a
+        href="{{ next_url }}"
+        class="pagination-button pagination-next"
+        aria-label="Go to next page"
+    >
+        <span>
+            Next
+        </span>
+
+        <span class="pagination-arrow">
+            &rarr;
+        </span>
+    </a>
+
+{% endif %}
+
+</nav>
+
+
+
+
+
+{% endblock %}
